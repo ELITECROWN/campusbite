@@ -87,14 +87,14 @@ export function Navbar() {
 
   return (
     <header className={`sticky top-0 z-40 ${navStyle.bg} text-white shadow-md border-b ${navStyle.border} transition-colors duration-200`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         
         {/* Top Left: 3-Lines Button + Logo */}
-        <div className="flex items-center space-x-2 sm:space-x-3">
+        <div className="flex items-center space-x-1.5 sm:space-x-3">
           {/* Three Lines Menu Icon */}
           <button
             onClick={() => setIsMenuOpen(prev => !prev)}
-            className="p-2 rounded-xl text-white/90 hover:text-white hover:bg-white/15 active:bg-white/20 transition-colors cursor-pointer"
+            className="p-1.5 sm:p-2 rounded-xl text-white/90 hover:text-white hover:bg-white/15 active:bg-white/20 transition-colors cursor-pointer"
             aria-label="Open navigation menu"
             title="Open Menu"
           >
@@ -110,12 +110,12 @@ export function Navbar() {
                 navigate('/');
               }
             }}
-            className="flex items-center space-x-2.5 cursor-pointer p-1 rounded-xl hover:opacity-90 transition-all text-left select-none group"
+            className="flex items-center space-x-2 cursor-pointer p-1 rounded-xl hover:opacity-90 transition-all text-left select-none group"
             title="Go to Home Screen (Ctrl+click or right-click to open in new tab)"
             aria-label="CampusBite Home"
           >
-            <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-white/20 backdrop-blur-xs border border-white/30 text-white shadow-xs group-hover:scale-105 transition-transform">
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center bg-white/20 backdrop-blur-xs border border-white/30 text-white shadow-xs group-hover:scale-105 transition-transform">
+              <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
                 <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
                 <line x1="6" y1="1" x2="6" y2="4"/>
@@ -124,8 +124,8 @@ export function Navbar() {
               </svg>
             </div>
 
-            <div className="flex items-center space-x-2">
-              <span className="font-extrabold text-xl text-white tracking-tight drop-shadow-xs">
+            <div className="flex items-center space-x-1 sm:space-x-2">
+              <span className="font-extrabold text-lg sm:text-xl text-white tracking-tight drop-shadow-xs">
                 Campus<span className={navStyle.accentText}>Bite</span>
               </span>
             </div>
@@ -133,7 +133,7 @@ export function Navbar() {
         </div>
 
         {/* Right Action Icons */}
-        <div className="flex items-center space-x-2 sm:space-x-3">
+        <div className="flex items-center space-x-1.5 sm:space-x-3">
           
           {/* STUDENT ONLY: Active Orders Tracker Pill */}
           {!isVendorPortal && (
@@ -145,7 +145,7 @@ export function Navbar() {
                   handleOpenLatestTracker();
                 }
               }}
-              className={`relative flex items-center space-x-2 px-3 py-1.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+              className={`relative flex items-center space-x-1.5 sm:space-x-2 px-2.5 sm:px-3 py-1.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                 isOrdersPage
                   ? 'bg-white text-slate-800 border-white shadow-sm ring-2 ring-white/50'
                   : readyOrdersCount > 0
@@ -163,7 +163,10 @@ export function Navbar() {
                   ? 'text-emerald-600 animate-bounce' 
                   : 'text-white'
               }`} />
-              <span>My Orders</span>
+              <span className="hidden min-[420px]:inline">My Orders</span>
+              {readyOrdersCount > 0 && (
+                <span className="min-[420px]:hidden w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+              )}
             </a>
           )}
 
@@ -199,11 +202,11 @@ export function Navbar() {
                   navigate('/vendor');
                 }
               }}
-              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 text-amber-800 text-xs font-bold shadow-sm transition-all cursor-pointer"
+              className="flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 text-amber-800 text-xs font-bold shadow-sm transition-all cursor-pointer"
               title="Return to Kitchen KDS (Ctrl+click to open in new tab)"
             >
               <ChefHat className="w-3.5 h-3.5" />
-              <span>{currentUser.stallName || 'Kitchen POS'}</span>
+              <span className="max-w-[80px] sm:max-w-none truncate">{currentUser.stallName || 'Kitchen POS'}</span>
             </a>
           )}
 
@@ -212,11 +215,11 @@ export function Navbar() {
             currentUser?.isSignedIn ? (
               <button
                 onClick={signOut}
-                className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-rose-500/80 border border-white/25 text-white text-xs font-bold shadow-sm transition-all cursor-pointer"
+                className="flex items-center space-x-1 sm:space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/15 hover:bg-rose-500/80 border border-white/25 text-white text-xs font-bold shadow-sm transition-all cursor-pointer"
                 title="Sign Out"
               >
                 <LogOut className="w-3.5 h-3.5" />
-                <span>Sign Out</span>
+                <span className="hidden min-[380px]:inline">Sign Out</span>
               </button>
             ) : (
               <a
@@ -227,7 +230,7 @@ export function Navbar() {
                     setIsSignInOpen(true);
                   }
                 }}
-                className={`flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 ${navStyle.signInText} text-xs font-bold shadow-sm hover:shadow transition-all cursor-pointer`}
+                className={`flex items-center space-x-1 sm:space-x-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 ${navStyle.signInText} text-xs font-bold shadow-sm hover:shadow transition-all cursor-pointer`}
                 title="Sign In (Ctrl+click or right click to open in another tab)"
               >
                 <LogIn className="w-3.5 h-3.5" />
@@ -240,10 +243,10 @@ export function Navbar() {
           {isVendorPortal && (
             <button
               onClick={handleGoToStudent}
-              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 text-amber-800 text-xs font-bold shadow-sm transition-all cursor-pointer"
+              className="flex items-center space-x-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 text-amber-800 text-xs font-bold shadow-sm transition-all cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Exit Vendor View</span>
+              <span className="hidden min-[400px]:inline">Exit Vendor</span>
             </button>
           )}
 
@@ -251,7 +254,7 @@ export function Navbar() {
           <button
             onClick={toggleTheme}
             aria-label="Toggle Theme"
-            className="p-2 rounded-xl border border-white/25 bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+            className="p-1.5 sm:p-2 rounded-xl border border-white/25 bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
             title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
           >
             {theme === 'light' ? (

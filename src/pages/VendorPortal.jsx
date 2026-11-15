@@ -43,6 +43,7 @@ export function VendorPortal() {
 
   const [etaInputs, setEtaInputs] = useState({}); // orderId -> minutes custom input
   const [isMuted, setIsMutedState] = useState(getAudioMuted());
+  const [mobileTab, setMobileTab] = useState('all'); // 'all', 'new', 'prep', 'ready'
 
   // If this tab is NOT signed in as a vendor, render pure Vendor Sign In (no student sign in visible)
   if (!currentUser?.isSignedIn || currentUser?.role !== 'vendor') {
@@ -181,28 +182,28 @@ export function VendorPortal() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 transition-colors">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 transition-colors">
       
       {/* Top Header: Restaurant Name & Multi-tab quick action */}
-      <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+      <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
         <div className="flex items-center space-x-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 flex items-center justify-center text-amber-600 dark:text-amber-400 shadow-xs">
-            <Store className="w-6 h-6" />
+          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 flex items-center justify-center text-amber-600 dark:text-amber-400 shadow-xs shrink-0">
+            <Store className="w-5 h-5 sm:w-6 sm:h-6" />
           </div>
           <div>
-            <h1 className="text-2xl font-extrabold text-slate-800 dark:text-slate-100 tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-800 dark:text-slate-100 tracking-tight">
               {displayName}
             </h1>
           </div>
         </div>
 
-        <div className="flex items-center space-x-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => {
               signOut();
               navigate('/vendor');
             }}
-            className="flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 dark:bg-slate-800 dark:hover:bg-rose-950/40 text-slate-700 dark:text-slate-300 text-xs font-semibold transition-colors cursor-pointer border border-slate-200 dark:border-slate-700 shadow-xs"
+            className="flex-1 sm:flex-none flex items-center justify-center space-x-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 dark:bg-slate-800 dark:hover:bg-rose-950/40 text-slate-700 dark:text-slate-300 text-xs font-semibold transition-colors cursor-pointer border border-slate-200 dark:border-slate-700 shadow-xs"
             title="Switch Restaurant or Sign Out of Kitchen POS"
           >
             <LogOut className="w-3.5 h-3.5" />
@@ -213,63 +214,113 @@ export function VendorPortal() {
             href="/vendor"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:hover:bg-amber-900/50 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-xs font-bold transition-colors shadow-xs"
+            className="flex-1 sm:flex-none flex items-center justify-center space-x-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:hover:bg-amber-900/50 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-xs font-bold transition-colors shadow-xs whitespace-nowrap"
             title="Open Vendor POS/KDS in a separate tab to monitor live orders"
           >
             <ExternalLink className="w-3.5 h-3.5" />
-            <span>Open KDS in New Tab</span>
+            <span>Open in New Tab</span>
           </a>
         </div>
       </div>
 
       {/* Real-time Metrics Pill Strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mb-6 sm:mb-8">
         <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-[11px] text-slate-400 uppercase font-semibold">New Requests</span>
-            <div className="text-xl font-bold text-blue-600 dark:text-blue-400">{newRequests.length}</div>
+            <span className="text-[10px] sm:text-[11px] text-slate-400 uppercase font-semibold">New Requests</span>
+            <div className="text-lg sm:text-xl font-bold text-blue-600 dark:text-blue-400">{newRequests.length}</div>
           </div>
-          <span className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/50 flex items-center justify-center text-blue-600 text-xs font-bold">
+          <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-blue-50 dark:bg-blue-950/50 flex items-center justify-center text-blue-600 text-xs font-bold">
             1
           </span>
         </div>
 
         <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-[11px] text-slate-400 uppercase font-semibold">In Cooking Prep</span>
-            <div className="text-xl font-bold text-amber-600 dark:text-amber-400">{preparingOrders.length}</div>
+            <span className="text-[10px] sm:text-[11px] text-slate-400 uppercase font-semibold">In Cooking Prep</span>
+            <div className="text-lg sm:text-xl font-bold text-amber-600 dark:text-amber-400">{preparingOrders.length}</div>
           </div>
-          <span className="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/50 flex items-center justify-center text-amber-600 text-xs font-bold">
+          <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-amber-50 dark:bg-amber-950/50 flex items-center justify-center text-amber-600 text-xs font-bold">
             2
           </span>
         </div>
 
         <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-[11px] text-slate-400 uppercase font-semibold">Ready for Pickup</span>
-            <div className="text-xl font-bold text-emerald-600 dark:text-emerald-400">{readyOrders.length}</div>
+            <span className="text-[10px] sm:text-[11px] text-slate-400 uppercase font-semibold">Ready for Pickup</span>
+            <div className="text-lg sm:text-xl font-bold text-emerald-600 dark:text-emerald-400">{readyOrders.length}</div>
           </div>
-          <span className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 flex items-center justify-center text-emerald-600 text-xs font-bold">
+          <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 flex items-center justify-center text-emerald-600 text-xs font-bold">
             3
           </span>
         </div>
 
         <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-[11px] text-slate-400 uppercase font-semibold">Handed Over</span>
-            <div className="text-xl font-bold text-slate-600 dark:text-slate-400">{completedOrders.length}</div>
+            <span className="text-[10px] sm:text-[11px] text-slate-400 uppercase font-semibold">Handed Over</span>
+            <div className="text-lg sm:text-xl font-bold text-slate-600 dark:text-slate-400">{completedOrders.length}</div>
           </div>
-          <span className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 text-xs font-bold">
+          <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 text-xs font-bold">
             ✓
           </span>
         </div>
+      </div>
+
+      {/* Mobile Column Segmented Tabs: Instant filtering on phones */}
+      <div className="lg:hidden flex items-center space-x-1.5 overflow-x-auto pb-1 mb-5 -mx-4 px-4 scrollbar-none">
+        <button
+          type="button"
+          onClick={() => setMobileTab('all')}
+          className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all border shrink-0 cursor-pointer ${
+            mobileTab === 'all'
+              ? 'bg-slate-800 text-white dark:bg-slate-100 dark:text-slate-900 border-slate-800 dark:border-slate-100 shadow-xs'
+              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+          }`}
+        >
+          All ({filteredOrders.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobileTab('new')}
+          className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all border shrink-0 cursor-pointer ${
+            mobileTab === 'new'
+              ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+          }`}
+        >
+          New ({newRequests.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobileTab('prep')}
+          className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all border shrink-0 cursor-pointer ${
+            mobileTab === 'prep'
+              ? 'bg-amber-500 text-white border-amber-500 shadow-xs'
+              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+          }`}
+        >
+          Cooking ({preparingOrders.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobileTab('ready')}
+          className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all border shrink-0 cursor-pointer ${
+            mobileTab === 'ready'
+              ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
+              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+          }`}
+        >
+          Ready ({readyOrders.length})
+        </button>
       </div>
 
       {/* ================= THREE AIRY ODOO POS COLUMNS ================= */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         
         {/* ================= COLUMN 1: NEW REQUESTS ================= */}
-        <div className="bg-slate-50/70 dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-4">
+        <div className={`bg-slate-50/70 dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-4 ${
+          mobileTab === 'all' || mobileTab === 'new' ? 'block' : 'hidden lg:block'
+        }`}>
           
           <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
             <div className="flex items-center space-x-2">
@@ -398,7 +449,9 @@ export function VendorPortal() {
         </div>
 
         {/* ================= COLUMN 2: PREPARING ================= */}
-        <div className="bg-slate-50/70 dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-4">
+        <div className={`bg-slate-50/70 dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-4 ${
+          mobileTab === 'all' || mobileTab === 'prep' ? 'block' : 'hidden lg:block'
+        }`}>
           
           <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
             <div className="flex items-center space-x-2">
@@ -499,7 +552,9 @@ export function VendorPortal() {
         </div>
 
         {/* ================= COLUMN 3: READY FOR PICKUP ================= */}
-        <div className="bg-emerald-50/40 dark:bg-slate-900/60 rounded-2xl border border-emerald-200 dark:border-emerald-900/60 p-4 space-y-4">
+        <div className={`bg-emerald-50/40 dark:bg-slate-900/60 rounded-2xl border border-emerald-200 dark:border-emerald-900/60 p-4 space-y-4 ${
+          mobileTab === 'all' || mobileTab === 'ready' ? 'block' : 'hidden lg:block'
+        }`}>
           
           <div className="flex items-center justify-between pb-3 border-b border-emerald-200 dark:border-emerald-900/60">
             <div className="flex items-center space-x-2">

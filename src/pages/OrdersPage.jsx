@@ -34,12 +34,12 @@ export function OrdersPage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8 animate-in fade-in duration-200">
+    <div className="max-w-3xl mx-auto w-full px-3.5 sm:px-6 lg:px-8 py-5 sm:py-12 space-y-6 sm:space-y-8 animate-in fade-in duration-200">
       
       {/* Top Header: write only Order nothing else */}
-      <div className="flex items-center justify-between pb-6 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex items-center justify-between pb-4 sm:pb-6 border-b border-slate-200 dark:border-slate-800">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 rounded-2xl bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-300 dark:border-emerald-700 flex items-center justify-center text-emerald-700 dark:text-emerald-400 shadow-xs">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-300 dark:border-emerald-700 flex items-center justify-center text-emerald-700 dark:text-emerald-400 shadow-xs">
             <ShoppingBag className="w-5 h-5" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-800 dark:text-slate-100 tracking-tight">
@@ -74,7 +74,7 @@ export function OrdersPage() {
               return (
                 <div
                   key={order.id}
-                  className={`p-6 rounded-3xl border transition-all space-y-4 shadow-sm ${
+                  className={`p-4 sm:p-6 rounded-2xl sm:rounded-3xl border transition-all space-y-4 shadow-sm ${
                     isReady
                       ? 'bg-gradient-to-b from-emerald-50 to-emerald-100/60 dark:from-emerald-950/40 dark:to-emerald-900/40 border-emerald-400 dark:border-emerald-600 shadow-md animate-pulse-ready'
                       : isPrep

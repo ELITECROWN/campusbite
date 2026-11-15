@@ -66,7 +66,7 @@ export function LandingPage() {
   }, []);
 
   return (
-    <div className="relative min-h-[calc(100vh-4rem)] lg:h-[calc(100vh-4rem)] overflow-hidden flex flex-col justify-between bg-white dark:bg-slate-900 transition-colors">
+    <div className="relative min-h-[calc(100vh-4rem)] min-h-[calc(100dvh-4rem)] lg:h-[calc(100vh-4rem)] overflow-hidden flex flex-col justify-between bg-white dark:bg-slate-900 transition-colors">
       
       {/* Background Drone Video (Crystal Clear, Zero Blur, starts from 0:10, zoomed to hide watermark) */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0 select-none">
@@ -86,13 +86,13 @@ export function LandingPage() {
       </div>
 
       {/* Main Hero Container (Centered, Airy & Non-Scrolling) */}
-      <div className="relative z-10 flex-1 flex flex-col items-center justify-center max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-12 text-center space-y-8">
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-12 text-center space-y-6 sm:space-y-8">
         
         {/* Main Headline & Subtitle with Sleek Animations */}
-        <div className="space-y-5 max-w-2xl relative">
+        <div className="space-y-4 sm:space-y-5 max-w-2xl relative">
           
           {/* Animated Main Headline */}
-          <h1 className="relative text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15] animate-fade-in-up drop-shadow-[0_3px_12px_rgba(0,0,0,0.7)]">
+          <h1 className="relative text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.2] sm:leading-[1.15] animate-fade-in-up drop-shadow-[0_3px_12px_rgba(0,0,0,0.7)]">
             <span className="block mb-1 sm:mb-2">Skip the Food Court Queue.</span>
             <span className="inline-block relative overflow-hidden align-bottom">
               <span 
@@ -109,7 +109,7 @@ export function LandingPage() {
         </div>
 
         {/* Actions: Explore and (only if not signed in) Sign In */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2 w-full max-w-md animate-fade-in-up-delay-2">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-2 w-full max-w-sm sm:max-w-md animate-fade-in-up-delay-2">
           <a
             href="/student"
             onClick={(e) => {

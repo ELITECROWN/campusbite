@@ -66,43 +66,43 @@ export function OrderTrackerModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
       <div 
-        className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[92vh]"
+        className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[92vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Bar */}
-        <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/50">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/50">
           <div className="flex items-center space-x-2">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
-            <span className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+            <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 truncate">
               Live Order Tracker & Pickup Token
             </span>
           </div>
 
           <button
             onClick={() => setIsTrackerOpen(false)}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Scrollable Content */}
-        <div className="p-6 overflow-y-auto space-y-6">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-5 sm:space-y-6">
 
           {/* Big High-Contrast Token Card */}
-          <div className={`rounded-2xl p-6 text-center border transition-all ${
+          <div className={`rounded-2xl p-5 sm:p-6 text-center border transition-all ${
             isReady 
               ? 'bg-gradient-to-b from-emerald-50 to-emerald-100/60 dark:from-emerald-950/40 dark:to-emerald-900/40 border-emerald-400 dark:border-emerald-600 shadow-lg animate-pulse-ready'
               : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700'
           }`}>
-            <span className="text-xs uppercase tracking-widest font-semibold text-slate-500 dark:text-slate-400">
+            <span className="text-[10px] sm:text-xs uppercase tracking-widest font-semibold text-slate-500 dark:text-slate-400">
               Food Court Pickup Token
             </span>
             
-            <div className="my-2 flex items-center justify-center space-x-2">
-              <span className={`text-5xl sm:text-6xl font-extrabold tracking-tight font-mono ${
+            <div className="my-1.5 sm:my-2 flex items-center justify-center space-x-2">
+              <span className={`text-4xl sm:text-6xl font-extrabold tracking-tight font-mono ${
                 isReady 
                   ? 'text-emerald-600 dark:text-emerald-400' 
                   : 'text-slate-800 dark:text-slate-100'

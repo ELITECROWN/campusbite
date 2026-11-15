@@ -105,10 +105,10 @@ export function StudentProfilePage() {
   const activeThemeMeta = ACCENT_THEMES.find(t => t.id === selectedAccent) || ACCENT_THEMES[0];
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 transition-colors">
+    <div className="max-w-4xl mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8 transition-colors">
       
       {/* Top Back Navigation */}
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-4 sm:mb-6 flex items-center justify-between">
         <button
           onClick={() => navigate('/student')}
           className="inline-flex items-center space-x-2 text-xs font-semibold text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 transition-colors cursor-pointer"
@@ -123,15 +123,15 @@ export function StudentProfilePage() {
       </div>
 
       {/* Main Profile Header Card */}
-      <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 mb-8 shadow-xs">
-        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-8 mb-6 sm:mb-8 shadow-xs">
+        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6 text-center sm:text-left">
           
           {/* Live Customizable Avatar Showcase */}
           <div className="relative group shrink-0">
-            <div className={`w-24 h-24 rounded-3xl ${activeThemeMeta.softBg} border-2 ${activeThemeMeta.activeBorder} flex items-center justify-center text-5xl shadow-md transition-all group-hover:scale-105 select-none`}>
+            <div className={`w-20 h-20 sm:w-24 sm:h-24 rounded-2xl sm:rounded-3xl ${activeThemeMeta.softBg} border-2 ${activeThemeMeta.activeBorder} flex items-center justify-center text-4xl sm:text-5xl shadow-md transition-all group-hover:scale-105 select-none`}>
               {selectedAvatar}
             </div>
-            <span className="absolute -bottom-2 -right-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-xs">
+            <span className="absolute -bottom-1.5 -right-1.5 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-xs">
               Avatar
             </span>
           </div>
@@ -139,7 +139,7 @@ export function StudentProfilePage() {
           {/* Student Info Summary */}
           <div className="flex-1 space-y-1">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-800 dark:text-slate-100 tracking-tight">
+              <h1 className="text-xl sm:text-3xl font-extrabold text-slate-800 dark:text-slate-100 tracking-tight">
                 {nameInput || 'Alex Rivera'}
               </h1>
               <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 inline-flex items-center space-x-1">
