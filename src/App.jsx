@@ -16,6 +16,7 @@ import { OrdersPage } from './pages/OrdersPage';
 function AppContent() {
   const { 
     currentRoute, 
+    navigate,
     isExploreOpen, 
     setIsExploreOpen,
     isMenuOpen,
