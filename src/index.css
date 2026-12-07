@@ -14,13 +14,15 @@
     --body-light: #64748B;
   }
 
-  body {
+  html, body {
     margin: 0;
     padding: 0;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     background-color: #FFFFFF;
     color: #64748B;
     transition: background-color 0.2s ease, color 0.2s ease;
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .dark body {
@@ -147,6 +149,16 @@
   display: inline-block;
   transform-origin: 70% 70%;
   animation: wave-hand 2s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly for horizontal mobile pill strips */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
 

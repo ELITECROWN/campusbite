@@ -91,6 +91,9 @@ export function AppProvider({ children }) {
       window.location.hash = path;
     }
     setCurrentRoute(path);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
   };
 
   // 3. Current User Role & Session (Scoped to THIS tab using sessionStorage)

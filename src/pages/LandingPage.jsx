@@ -66,7 +66,7 @@ export function LandingPage() {
   }, []);
 
   return (
-    <div className="relative min-h-[calc(100vh-4rem)] min-h-[calc(100dvh-4rem)] lg:h-[calc(100vh-4rem)] overflow-hidden flex flex-col justify-between bg-white dark:bg-slate-900 transition-colors">
+    <div className="relative min-h-[calc(100vh-4rem)] min-h-[calc(100dvh-4rem)] lg:h-[calc(100vh-4rem)] overflow-hidden flex flex-col justify-between bg-slate-900 transition-colors">
       
       {/* Background Drone Video (Crystal Clear, Zero Blur, starts from 0:10, zoomed to hide watermark) */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0 select-none">
